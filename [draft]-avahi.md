@@ -12,4 +12,16 @@ http://serverfault.com/questions/118237/how-to-use-zeroconf
 
 http://www.dns-sd.org/servicetypes.html
 
+http://www.practicallynetworked.com/sharing/configure_and_use_avahi_and_linux.htm
+
+https://habrahabr.ru/post/66020/
+
+http://www.zeroconf.org/
+
+---
+
+Проблема с Виртуалками (VirtualBox)
+* http://serverfault.com/questions/563599/avahi-zeroconf-bonjour-service-in-bridged-virtualbox-sometimes-not-found-outsi
+
+
 
