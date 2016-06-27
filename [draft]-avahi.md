@@ -8,3 +8,8 @@ https://wiki.archlinux.org/index.php/avahi#Hostname_resolution
 
 http://www.howtogeek.com/167190/how-and-why-to-assign-the-.local-domain-to-your-raspberry-pi/
 
+http://serverfault.com/questions/118237/how-to-use-zeroconf
+
+http://www.dns-sd.org/servicetypes.html
+
+
