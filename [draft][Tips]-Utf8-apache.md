@@ -1,4 +1,6 @@
-`AddDefaultCharset utf-8`
-`IndexOptions Charset=utf-8`
+```
+AddDefaultCharset utf-8
+IndexOptions Charset=utf-8
+```
 
 При этом съезжает время/дата в таблицах. Мрак, т.к. в русских символах два байта на символ, а он смещение в байтах считает...
