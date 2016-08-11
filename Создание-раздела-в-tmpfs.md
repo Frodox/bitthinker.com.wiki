@@ -29,7 +29,6 @@ tmpfs   /tmp    tmpfs   nodev,nosuid,size=2G          0  0
 # systemctl is-enabled tmp.mount
 disabled
 # systemctl enable tmp.mount
-...
 ```
 
 Примонтировать "на лету" можно по аналогии с командами выше:
