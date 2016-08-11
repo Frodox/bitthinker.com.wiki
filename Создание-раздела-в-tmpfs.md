@@ -32,6 +32,11 @@ disabled
 ...
 ```
 
+Примонтировать "на лету" можно по аналогии с командами выше:
+```bash
+mount -t tmpfs -o size=2G tmpfs /tmp
+```
+
 - - -
 
 * [How to Use tmpfs on RHEL / CentOS 7.0](http://linoxide.com/file-system/use-tmpfs-rhel-centos-7-0/)
