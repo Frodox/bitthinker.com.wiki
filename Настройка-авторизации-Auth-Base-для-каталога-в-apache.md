@@ -41,3 +41,6 @@ Adding password for user frodox
 ```
 # systemctl restart httpd
 ```
+
+### Литература
+* [http://httpd.apache.org/docs/current/howto/auth.html](Authentication and Authorization)
