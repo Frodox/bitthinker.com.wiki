@@ -22,7 +22,7 @@ Name-Based разделение виртуальных хостов.
 Чтобы указать отдельный домен (`ServerName`) при запросах через `curl` следует
 добавить поле `Host`
 ```bash
-curl -H "Host: redmine" 192.168.51.14
+$ curl -H "Host: redmine" 192.168.51.14
 ```
 
 т.е. мы добавляем `http`-заголовок к нашему запросу, на основе которого
@@ -30,25 +30,20 @@ curl -H "Host: redmine" 192.168.51.14
 
 В случае организации удалённого доступа из дома вида
 ```bash
-cat ~/.ssh/config
+$ cat ~/.ssh/config
 Host work
         HostName user.myvnc.com
-        Port 5010
+        Port 5111
         User vasya
         # gitlab
         LocalForward 5002 192.168.51.14:80
         # redmine
         LocalForward 5003 192.168.51.14:80
 
-# cat /etc/apache2/vhosts.d/work.conf
+
+$ cat /etc/httpd/conf.d/work.conf
 
 NameVirtualHost 127.0.0.1:80
-        
-<VirtualHost 127.0.0.1:80 >
-    ServerName zimbra
-    ProxyPass / http://localhost:5001/
-    ProxyPassReverse / http://localhost:5001/
-</VirtualHost>
         
 <VirtualHost 127.0.0.1:80 >
     ServerName gitlab
@@ -87,31 +82,21 @@ http://httpd.apache.org/docs/2.4/vhosts/examples.html#proxy
 Результирующие рабочие конфиги для удалённого доступа к рабочим серверам
 
 ```bash
-cat ~/.ssh/config
+$ cat ~/.ssh/config
 
 Host work
         HostName my.myvnc.com
-        #Port 80
-        Port 5006
-        User user
-        IdentityFile ~/.ssh/forLexxHome
-        # zimbra
-        LocalForward 5001 192.168.51.13:80
+        Port 5111
+        User vasya
+        IdentityFile ~/.ssh/forWork
         # gitlab
         LocalForward 5002 192.168.51.14:80
         # redmine
         LocalForward 5003 192.168.51.14:80
 
-cat /etc/apache2/vhosts.d/work.conf
+$ cat /etc/httpd/conf.d/work.conf
 
 NameVirtualHost 127.0.0.1:80
-
-<VirtualHost 127.0.0.1:80 >
-    ServerName zimbra
-    ProxyPreserveHost On
-    ProxyPass / http://localhost:5001/
-    ProxyPassReverse / http://localhost:5001/
-</VirtualHost>
 
 <VirtualHost 127.0.0.1:80 >
     ServerName gitlab
