@@ -56,6 +56,9 @@ NameVirtualHost 127.0.0.1:80
     ProxyPass / http://localhost:5003/
     ProxyPassReverse / http://localhost:5003/
 </VirtualHost>
+
+# cat /etc/hosts
+127.0.0.1 redmine gitlab
 ```
 
 Это работать не будет.
@@ -111,6 +114,9 @@ NameVirtualHost 127.0.0.1:80
     ProxyPass / http://localhost:5003/
     ProxyPassReverse / http://localhost:5003/
 </VirtualHost>
+
+$ cat /etc/hosts
+127.0.0.1 redmine gitlab
 ```
 
 ---
