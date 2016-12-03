@@ -1,25 +1,15 @@
-### Особенности.
+### Особенности
 
-Представим, что на одном IP находится несколько сайтов и apache использует 
-Name-Based разделение виртуальных хостов.
-Пусть хост имеет IP `192.168.51.14`
-и на нём находится 2 сервера - GitLab и Redmine.
-Оба висят на `80`-м порту.
+Представим, что на одном IP находится несколько сайтов и apache использует Name-Based разделение виртуальных хостов.
+Пусть машина имеет IP `192.168.51.14` и на нёй находится 2 сервиса - GitLab и Redmine. Оба висят на `80`-м порту.
 
-Далее, если мы, допустим, обращаемся
-`curl 192.168.51.14`
-
-запрос идёт на `80`-й порт, и какой нам сайт отдастся по умолчанию?
-Правильно, тот, конфиг которого `apache` обработал первым.
-Т.е. если настройки серверов прописаны в порядке
+В случае прямого обращения по IP `curl 192.168.51.14` запрос идёт на `80`-й порт. Но какой сайт нам отдастся по умолчанию? Правильно - тот, конфиг которого `apache` обработал первым. Т.е. если настройки виртуальный хостов прописаны в порядке
 ```
 /etc/httpd/conf.d/gitlab.conf
 /etc/httpd/conf.d/redmine.conf
 ```
 
-то GitLab в алфавитном порядке обработается `apache`-сервером первым, и на
-подобный запрос `curl`-а будет отдаваться он.
-Чтобы указать отдельный домен (`ServerName`) при запросах через `curl` следует
+то GitLab в алфавитном порядке обработается `apache`-сервером первым, и на подобный запрос `curl`-а будет отдаваться он. Чтобы указать отдельный домен (`ServerName`) при запросах через `curl` следует
 добавить поле `Host`
 ```bash
 $ curl -H "Host: redmine" 192.168.51.14
@@ -28,46 +18,7 @@ $ curl -H "Host: redmine" 192.168.51.14
 т.е. мы добавляем `http`-заголовок к нашему запросу, на основе которого
 `apache`-сервер уже знает какой сайт нам требуется.
 
-В случае организации удалённого доступа из дома вида
-```bash
-$ cat ~/.ssh/config
-Host work
-        HostName user.myvnc.com
-        Port 5111
-        User vasya
-        # gitlab
-        LocalForward 5002 192.168.51.14:80
-        # redmine
-        LocalForward 5003 192.168.51.14:80
-
-
-$ cat /etc/httpd/conf.d/work.conf
-NameVirtualHost 127.0.0.1:80
-        
-<VirtualHost 127.0.0.1:80 >
-    ServerName gitlab
-    ProxyPass / http://localhost:5002/
-    ProxyPassReverse / http://localhost:5002/
-</VirtualHost>
-        
-<VirtualHost 127.0.0.1:80>
-    ServerName redmine
-    ProxyPass / http://localhost:5003/
-    ProxyPassReverse / http://localhost:5003/
-</VirtualHost>
-
-$ cat /etc/hosts
-127.0.0.1 redmine gitlab
-```
-
-Это работать не будет.
-Потому что локальный reverse-proxy определит, скажем, что по имени `redmine`
-следует сделать запрос на `localhost:5003`
-Этот порт проброшен на удалённую машину на `192.168.51.14:80`
-и запрос туда и отправится, но `ServerName` будет пустой, и вернётся страница по умолчанию.
-Нужно научить `apache` отправлять `serverName`.
-
-Для этого необходимо добавить опцию `ProxyPreserveHost On` в настройки `reverseProxy`
+В случае организации удалённого доступа к ресурсам, следует научить apache точно также сохранять/передать ServerName, при запросах их браузера. Делается это опцией `ProxyPreserveHost On` в настройки `reverseProxy`
 
 Смотрим док: 
 http://httpd.apache.org/docs/2.4/vhosts/examples.html#proxy
@@ -81,7 +32,7 @@ http://httpd.apache.org/docs/2.4/vhosts/examples.html#proxy
 
 Т.е. как раз наш случай.
 
-Результирующие рабочие конфиги для удалённого доступа к рабочим серверам
+И пример рабочих конфигов для удалённого доступа к рабочим ресурсам
 
 ```bash
 $ cat ~/.ssh/config
@@ -91,10 +42,11 @@ Host work
         Port 5111
         User vasya
         IdentityFile ~/.ssh/forWork
-        # gitlab
+        # gitlab, redmine
+        LocalForward 5001 192.168.51.14:80
+        # zimbra
         LocalForward 5002 192.168.51.14:80
-        # redmine
-        LocalForward 5003 192.168.51.14:80
+
 
 $ cat /etc/httpd/conf.d/work.conf
 
@@ -103,18 +55,26 @@ ProxyPreserveHost On
 
 <VirtualHost 127.0.0.1:80 >
     ServerName gitlab
-    ProxyPass / http://localhost:5002/
-    ProxyPassReverse / http://localhost:5002/
+    ProxyPass / http://localhost:5001/
+    ProxyPassReverse / http://localhost:5001/
 </VirtualHost>
 
 <VirtualHost 127.0.0.1:80>
     ServerName redmine
-    ProxyPass / http://localhost:5003/
-    ProxyPassReverse / http://localhost:5003/
+    ProxyPass / http://localhost:5001/
+    ProxyPassReverse / http://localhost:5001/
 </VirtualHost>
 
+<VirtualHost 127.0.0.1:80 >
+    ServerName zimbra
+    ProxyPass / http://localhost:5002/
+    ProxyPassReverse / http://localhost:5002/
+</VirtualHost>
+
+
 $ cat /etc/hosts
-127.0.0.1 redmine gitlab
+
+127.0.0.1 redmine gitlab zumbra
 ```
 
 ---
