@@ -74,7 +74,7 @@ ProxyPreserveHost On
 
 $ cat /etc/hosts
 
-127.0.0.1 redmine gitlab zumbra
+127.0.0.1 gitlab redmine zimbra
 ```
 
 ---
