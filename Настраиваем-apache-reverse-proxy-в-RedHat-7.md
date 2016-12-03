@@ -99,17 +99,16 @@ Host work
 $ cat /etc/httpd/conf.d/work.conf
 
 NameVirtualHost 127.0.0.1:80
+ProxyPreserveHost On
 
 <VirtualHost 127.0.0.1:80 >
     ServerName gitlab
-    ProxyPreserveHost On
     ProxyPass / http://localhost:5002/
     ProxyPassReverse / http://localhost:5002/
 </VirtualHost>
 
 <VirtualHost 127.0.0.1:80>
     ServerName redmine
-    ProxyPreserveHost On
     ProxyPass / http://localhost:5003/
     ProxyPassReverse / http://localhost:5003/
 </VirtualHost>
