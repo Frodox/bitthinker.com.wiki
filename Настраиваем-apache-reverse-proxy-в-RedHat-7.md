@@ -59,7 +59,7 @@ ProxyPreserveHost On
     ProxyPassReverse / http://localhost:5001/
 </VirtualHost>
 
-<VirtualHost 127.0.0.1:80>
+<VirtualHost 127.0.0.1:80 >
     ServerName redmine
     ProxyPass / http://localhost:5001/
     ProxyPassReverse / http://localhost:5001/
