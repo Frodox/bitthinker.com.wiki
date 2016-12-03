@@ -42,7 +42,6 @@ Host work
 
 
 $ cat /etc/httpd/conf.d/work.conf
-
 NameVirtualHost 127.0.0.1:80
         
 <VirtualHost 127.0.0.1:80 >
@@ -57,7 +56,7 @@ NameVirtualHost 127.0.0.1:80
     ProxyPassReverse / http://localhost:5003/
 </VirtualHost>
 
-# cat /etc/hosts
+$ cat /etc/hosts
 127.0.0.1 redmine gitlab
 ```
 
