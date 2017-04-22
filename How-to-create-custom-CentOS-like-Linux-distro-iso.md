@@ -42,8 +42,8 @@ createrepo -d -g "repodata/comps-$DISTRO_NAME.xml" .
         -publisher "my complany" \
         -o "$filepath" "$buildroot"
 ```
-* **IMORTANT**: `isolinux/boot.cat` - it is why we need to unpack `boot.iso`, and use it, instead of taking raw lorax-output-root (which contains `images/boot.iso`, which not needed).
-* **IMORTANT**: `-V VOLID` must be same as we use in `lorax --volid` and as we use in `isolinux.cfg` for booting
+  * **IMORTANT**: `isolinux/boot.cat` - it is why we need to unpack `boot.iso`, and use it, instead of taking raw lorax-output-root (which contains `images/boot.iso`, which not needed).
+  * **IMORTANT**: `-V VOLID` must be same as we use in `lorax --volid` and as we use in `isolinux.cfg` for booting
 * `isohybrid --uefi "$filepath"` --- need to make USB bootable after `dd if=myiso.iso of=/dev/sdb`
 * `implantisomd5 --supported-iso "$filepath"` 
 
