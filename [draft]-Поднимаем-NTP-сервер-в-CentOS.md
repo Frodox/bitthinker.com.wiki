@@ -10,3 +10,4 @@ http://www.mmouse.ru/2014/11/07/podnimaem-ntp-server-na-centos-7/
 * http://www.tecmint.com/wp-content/uploads/2014/09/NTP-Server-Configuration.png
 * http://www.tecmint.com/install-ntp-server-in-centos/
 * http://serverfault.com/questions/277375/ntpdate-d-server-dropped-strata-too-high
+* [disable ipv6](https://serverfault.com/questions/573351/why-does-ntp-daemon-keep-listening-on-udp6)
