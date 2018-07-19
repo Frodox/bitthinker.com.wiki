@@ -7,3 +7,7 @@
 * https://blog.sqreen.io/docker-security/
 * https://thenewstack.io/5-docker-security-best-practices/
 * https://www.twistlock.com/resources/7-tips-secops-enabling-containers/
+
+
+https://kubernetes.io/blog/2018/07/18/11-ways-not-to-get-hacked/
+https://github.com/stefanprodan/kubectl-kubesec
