@@ -11,3 +11,6 @@
 
 https://kubernetes.io/blog/2018/07/18/11-ways-not-to-get-hacked/
 https://github.com/stefanprodan/kubectl-kubesec
+
+---
+https://runnable.com/blog/9-common-dockerfile-mistakes
